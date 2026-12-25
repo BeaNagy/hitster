@@ -154,11 +154,37 @@
             tracks[i] = PLACEHOLDER_ID;
         }
 
+        // Bónusz kártyák: 151–170
+        Object.assign(tracks, {
+            151: "6Bi1Y7TD70eWTCKn7jsQQm", // Glass Animals – A Tear in Space (Airlock)
+            152: "35ISBknsCeZQtq66xABI9g", // Lola Young – Messy
+            153: "0HajGNiWe06ogleeJs2iMt", // cserihanna – Akinek én sok vagyok
+            154: "6gPqBegU4aDWoSYXeCyURA", // A2M – I Got Bitches
+            155: "0Dwg83kWONZv0hI1qRnTYO", // Korn – Narcissistic Cannibal
+            156: "53iuhJlwXhSER5J2IYYv1W", // Taylor Swift – The Fate of Ophelia
+            157: "0WSa1sucoNRcEeULlZVQXj", // Bring Me The Horizon – Can You Feel My Heart
+            158: "3Ofmpyhv5UAQ70mENzB277", // Masked Wolf – Astronaut in the Ocean
+            159: "2Srd8Jgif3kc6ou6Z4pSYJ", // Placebo – Every You Every Me
+            160: "5ig400NNE4QxJPX82s4zfO", // Nonpoint – Alive and Kicking
+            161: "3m2sQGlGA6wUpURbTGdyzv", // Leila, Csend és Tánc – Fekete alakok
+            162: "1VbsSYNXKBpjPvqddk8zjs", // Billy Talent – Rusted from the Rain
+            163: "5G1sTBGbZT5o4PNRc75RKI", // The Black Keys – Lonely Boy
+            164: "1OHht2ejVFZcgI8it76Ru8", // Kávészünet – Csonka vers
+            165: "7v3rmoy5jcn4h5UqwQyCM3", // Yung Lean – Ginseng Strip 2002
+            166: "4ZXIRnU7kU6HCxjIUEVgoH", // Fehér Krisztián – Gyere kislány
+            167: "092nl46G7xY5Gr7GAvnnyC", // Zámbó Jimmy – Mindent megbocsát
+            168: "3nDfx9WqSNOfbuCP4yonzj", // Omega – Gyöngyhajú lány
+            169: "2X6gdRlGOQgfaXU9ALUQFQ", // Fleetwood Mac – The Chain
+            170: "5drK2kTE2mrUdV33iHWyrx", // Hooverphonic – Mad About You
+        });
+
+        const MAX_CARD_ID = 170;
+
         function getCardId() {
             try {
                 const params = new URLSearchParams(window.location.search);
                 const parsed = parseInt(params.get("id"), 10);
-                if (!Number.isNaN(parsed) && parsed >= 1 && parsed <= 150) {
+                if (!Number.isNaN(parsed) && parsed >= 1 && parsed <= MAX_CARD_ID) {
                     return parsed;
                 }
             } catch (err) {
