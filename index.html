@@ -150,9 +150,58 @@
 
         // 1-től 150-ig minden kártya ID-ja itt cserélhető le a valódi Spotify Track ID-ra
         const tracks = {};
-        for (let i = 1; i <= 150; i++) {
-            tracks[i] = PLACEHOLDER_ID;
-        }
+        Object.assign(tracks, {
+            1: "2AT8iROs4FQueDv2c8q2KE", 2: "7GU4uIl3bOTM0oOYAdCCwn", 3: "6H3kDe7CGoWYBabAeVWGiD",
+            4: "1pKYYY0dkg23sQQXi0Q5zN", 5: "2KrN3MCNztKcSleZgHEj83", 6: "0Qv7xi6uPSqH2k82tOkGSt",
+            7: "4FmiciU3ZmfgABlbCSXcWw", 8: "1deGaiuaHTt3mIlSL7fXoh", 9: "507IFqPuG8mBQoKebfGG9t",
+            10: "35E2eKIEXXnP5q9L51iOAk", 11: "2Z8WuEywRWYTKe1NybPQEW", 12: "7xOUR4tRfNXMBcSgesqROh",
+            13: "1tbE0pNRyXWC9M1f4txyOT", 14: "5W8YXBz9MTIDyrpYaCg2Ky", 15: "4zdrCGIS6vPbyAuEhBeYGf",
+            16: "4hKb0DvUfZuUjY3wIei7Ef", 17: "7KXjTSCq5nL1LoYtL7XAwS", 18: "5RRgOXjQgjjd0Sbdm2vZRs",
+            19: "3K4HG9evC7dg3N0R9cYqk4", 20: "6MdqqkQ8sSC0WB4i8PyRuQ", 21: "5P11rW6aJErF37MTfRZS31",
+            22: "1pEeWKbTCtRsjtyG9Jxp7L", 23: "4Ae6Zo1CJZCzt1d9cSMxZ4", 24: "3YW3Tw3lLQfuPfklE76F3y",
+            25: "1CeZSBlqsDUzpGFeGHLPpl", 26: "6Rqn2GFlmvmV4w9Ala0I1e", 27: "5z5wYWL1IO6y2yEFBOiGt0",
+            28: "5fy4vfEtv6lzqLx2Mt7stF", 29: "2S7RApTsKT0CtYojYq2cKz", 30: "3l9CW99AHtExIRV4hW2N5m",
+            31: "4BP3uh0hFLFRb5cjsgLqDh", 32: "1AWQoqb9bSvzTjaLralEkT", 33: "25RaQLpKs3EehSZjNXyFQB",
+            34: "61mWefnWQOLf90gepjOCb3", 35: "6393yGahSJ9slVdOwSxOVR", 36: "5pKCDm2fw4k6D6C5Rk646C",
+            37: "1Tr4K5MU5XYE44umXGDndd", 38: "57Xjny5yNzAcsxnusKmAfA", 39: "119c93MHjrDLJTApCVGpvx",
+            40: "34iOH7LY3vme5rQxsVILZ4", 41: "02xhLoVqpGmOqvolgrwM8w", 42: "6hHc7Pks7wtBIW8Z6A0iFq",
+            43: "0fEkjV6ZHpU7MTu9NeHZMM", 44: "6mFkJmJqdDVQ1REhVfGgd1", 45: "5xqHaImublUn4ueIPhbBau",
+            46: "503OTo2dSqe7qk76rgsbep", 47: "6zKF4293k44ItKWJJgrhXv", 48: "20I8RduZC2PWMWTDCZuuAN",
+            49: "39lnzOIUCSNaQmgBHoz7rt", 50: "3xKNKZbtliplpGBqilqdir", 51: "0u6JFVn0KHHlidZxNL9gVE",
+            52: "6i0V12jOa3mr6uu4WYhUBr", 53: "0lNudhCTfcGBQVvSO22g4r", 54: "2xYqmY9FawjX3faRbosyaF",
+            55: "5zwpdtblbAeAYitsCPYiGV", 56: "2p94tFiC0QiVc472X3U0qv", 57: "0ct6r3EGTcMLPtrXHDvVjc",
+            58: "18OabewRIK1l7bRILqRCP3", 59: "30FURVTCpbKyykjSEQzGkH", 60: "3skn2lauGk7Dx6bVIt5DVj",
+            61: "6XcoiOYiNbIxzpt8WRxq8Z", 62: "2QjOHCTQ1Jl3zawyYOpxh6", 63: "54uLTcjNraWuwjqLrDhG23",
+            64: "37Tmv4NnfQeb0ZgUC4fOJj", 65: "7tCHpjktA50ihtkLz6bAnn", 66: "79CUrU5o2KAVDTNm4x3eGU",
+            67: "7iN2AiwBr3FKuloMzDjIQO", 68: "0snQkGI5qnAmohLE7jTsTn", 69: "6mYCHpX18fI6GHXF4A61pT",
+            70: "22AbXxQbMdVqEz7xJjhccG", 71: "1kPBT8S2wJFNAyBMnGVZgL", 72: "7lQ8MOhq6IN2w8EYcFNSUk",
+            73: "1bpnYrDCforv9ctJMzJRV8", 74: "7fcfNW0XxTWlwVlftzfDOR", 75: "4E1kHCqleRRBuWlegVefLT",
+            76: "5EWPGh7jbTNO2wakv8LjUI", 77: "2xLMifQCjDGFmkHkpNLD9h", 78: "6DkLEec1mdVxpUMEvjVTJ0",
+            79: "1ofhfV90EnYhEr7Un2fWiv", 80: "4UQDZlZhGUDoYMohwrY28v", 81: "5HNCy40Ni5BZJFw1TKzRsC",
+            82: "3TmzxisEXgVP3TUZVPUyY9", 83: "4ZIw3JAHPjI57WvWW47lQT", 84: "5tALkmrC4bRfrSDLimAzuq",
+            85: "2wUlYDGGXlSvm2NkGj0Qio", 86: "6K4t31amVTZDgR3sKmwUJJ", 87: "7BeCsRtw4Lzs2gVV4fvFWp",
+            88: "5WWtFm88jj41w7hWN2kRlN", 89: "4ylWMuGbMXNDgDd8lErEle", 90: "3BcH252CGECgOWfKBjAaBC",
+            91: "0gPQTLaqHDgdupKEok7J2x", 92: "3qiyyUfYe7CRYLucrPmulD", 93: "57a9mQkBtaPth9mzduE5hQ",
+            94: "6Vjk8MNXpQpi0F4BefdTyq", 95: "698ItKASDavgwZ3WjaWjtz", 96: "3qhlB30KknSejmIvZZLjOD",
+            97: "0XlgY6Jrh51dY2Bfepj9hK", 98: "1yo16b3u0lptm6Cs7lx4AD", 99: "4WFeJTXNHIS2wURtwlAkhu",
+            100: "1shQu8Wqk50TnHek8LEOKk", 101: "0uEp9E98JB5awlA084uaIg", 102: "2aoo2jlRnM3A0NyLQqMN2f",
+            103: "6FT83pFXKhDlXDsNJFAHWz", 104: "5YQZ4pPDqGP5D28IM1OKC9", 105: "6Kbs9MpNxXCRaeHBYMyvvO",
+            106: "1LLiDI21J4WWlmqk7zsm9v", 107: "34xGLuxM0rkxhCVyMSqwJO", 108: "6yC0HfWFVYinH6p4M8mEz6",
+            109: "1Jmqubf9kGkWeYQXQKImL5", 110: "456WNXWhDwYOSf5SpTuqxd", 111: "5ByAIlEEnxYdvpnezg7HTX",
+            112: "0AHHDAHFRaT82UVw5fMr1R", 113: "3iB8eciGU9vZkaDYkz7Ir9", 114: "776AftMmFFAWUIEAb3lHhw",
+            115: "0mflMxspEfB0VbI1kyLiAv", 116: "6ToM0uwxtPKo9CMpbPGYvM", 117: "2uXlHCUbq9OMUwx3hrk06o",
+            118: "0I3q5fE6wg7LIfHGngUTnV", 119: "1TrQUNa9tyrYOaq9s5s0nz", 120: "5cZqsjVs6MevCnAkasbEOX",
+            121: "6IKqloRBNsblrBSfgoav5m", 122: "2ihCaVdNZmnHZWt0fvAM7B", 123: "0j2T0R9dR9qdJYsB7ciXhf",
+            124: "1P0n2hSVWYeuM9h3RZU27a", 125: "3gVhsZtseYtY1fMuyYq06F", 126: "0tZV6SSI2K5Be9A6U64cXy",
+            127: "4wtR6HB3XekEengMX17cpc", 128: "7H6ev70Weq6DdpZyyTmUXk", 129: "3Jnxngdff0lVu2rza1GVx6",
+            130: "1SHB1hp6267UK9bJQUxYvO", 131: "19XpFsce28aByvCC4g89tJ", 132: "0A9mHc7oYUoCECqByV8cQR",
+            133: "33ZXjLCpiINn8eQIDYEPTD", 134: "3CIOopLwvyMvXk97ZEksKO", 135: "4OROzZUy6gOWN4UGQVaZMF",
+            136: "31rneVrsMC6jefCoDyQKam", 137: "1Io9jbThCWqa5pLKRnyxwC", 138: "1gihuPhrLraKYrJMAEONyc",
+            139: "1KGi9sZVMeszgZOWivFpxs", 140: "6b37xrsNCWYIUphFBazqD6", 141: "0mf7QerK4U4ADQ4MyU5MzF",
+            142: "5IGUkmuTVroDG2PnaUiNFj", 143: "06PdA0DLgF4BfAeUNZAbFG", 144: "3Wzf6QroJHTMVMOL3Vrvmt",
+            145: "5BJpG6ncovLWyMIL08Ov2E", 146: "6AI3ezQ4o3HUoP6Dhudph3", 147: "05RgAMGypEvqhNs5hPCbMS",
+            148: "6KIKRz9eSTXdNsGUnomdtW", 149: "5pYNDOTIoZZ5ab77vb8EO3", 150: "6VRhkROS2SZHGlp0pxndbJ",
+        });
 
         // Bónusz kártyák: 151–170
         Object.assign(tracks, {
