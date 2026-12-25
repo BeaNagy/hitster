@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#6B3A75">
+<title>Elfogadod?</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#6B3A75; --gold:#F2C14E; --cream:#FFFBF4; --ink:#1f1f28; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body {
+    margin:0; min-height:100vh; min-height:100dvh; padding:20px 16px; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--bg); color:var(--ink);
+    font-family:Montserrat, system-ui, sans-serif; font-weight:500;
+    -webkit-user-select:none; user-select:none; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  main { position:relative; width:100%; max-width:400px; background:var(--cream); border-radius:20px; padding:40px 26px 28px; text-align:center; }
+  main::before, main::after { content:""; position:absolute; top:50%; width:26px; height:26px; margin-top:-13px; border-radius:50%; background:var(--bg); }
+  main::before { left:-13px; } main::after { right:-13px; }
+  h1 { font-size:36px; line-height:1.2; font-weight:700; color:var(--bg); margin:0 0 30px; }
+  .row { display:flex; gap:12px; height:56px; }
+  .slot { flex:1; }
+  button { width:100%; height:56px; border-radius:14px; border:2px solid var(--bg); font:600 18px Montserrat, system-ui, sans-serif; cursor:pointer; }
+  #yes { background:var(--bg); color:#fff; }
+  #yes.loose { position:fixed; z-index:5; border-color:var(--cream); transition:left .16s ease-out, top .16s ease-out; }
+  #no { background:transparent; color:var(--bg); }
+  button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+  #msg { min-height:24px; margin:20px 0 0; font-size:16px; line-height:1.5; }
+  #end .emoji { font-size:60px; line-height:1.2; }
+  #end h1 { margin:12px 0 12px; font-size:31px; outline:none; }
+  #end p { margin:0 0 8px; font-size:19px; line-height:1.45; text-wrap:balance; }
+  @media (prefers-reduced-motion:reduce) { #yes.loose { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+  <section id="ask">
+    <h1>Elfogadod?</h1>
+    <div class="row">
+      <div class="slot"><button id="yes" type="button">Igen</button></div>
+      <div class="slot"><button id="no" type="button">Nem</button></div>
+    </div>
+    <p id="msg" role="status"></p>
+  </section>
+  <section id="end" hidden>
+    <div class="emoji">😌</div>
+    <h1 tabindex="-1">Jó választás!</h1>
+    <p>Így még nem tiltunk ki Zuglóból</p>
+  </section>
+</main>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const yes = $('yes'), no = $('no');
+  // Ezek jelennek meg sorban, ahogy próbálkozik. Szabadon átírhatók.
+  const MESSAGES = ['', 'Hoppá, próbáld újra', 'Majdnem!', '⚠️ Warning: próbáld újra', 'Biztos, hogy ezt akarod?', 'A másik gomb működik'];
+  let tries = 0, lastJump = 0;
+
+  const hits = (a, b, pad) => a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad;
+
+  function jump(px, py) {
+    const now = performance.now();
+    if (now - lastJump < 120) return;
+    lastJump = now;
+    const r = yes.getBoundingClientRect(), w = r.width, h = r.height, m = 12;
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    if (!yes.classList.contains('loose')) {
+      yes.style.width = w + 'px'; yes.style.left = r.left + 'px'; yes.style.top = r.top + 'px';
+      yes.classList.add('loose');
+      yes.getBoundingClientRect();   // innen induljon az animáció
+    }
+    const keep = [no, document.querySelector('#ask h1'), $('msg')].map(e => e.getBoundingClientRect());
+    let best = null, bestD = -1;
+    for (let i = 0; i < 60; i++) {
+      const left = m + Math.random() * (vw - w - 2 * m), top = m + Math.random() * (vh - h - 2 * m);
+      const box = { left, top, right: left + w, bottom: top + h };
+      if (keep.some(k => hits(box, k, 10))) continue;
+      const d = Math.hypot(left + w / 2 - px, top + h / 2 - py);
+      if (d > bestD) { best = box; bestD = d; }
+      if (d > 200 && i > 5) break;
+    }
+    if (best) { yes.style.left = best.left + 'px'; yes.style.top = best.top + 'px'; }
+    tries++;
+    $('msg').textContent = MESSAGES[Math.min(Math.floor(tries / 2), MESSAGES.length - 1)];
+  }
+
+  // Egér: már közeledéskor elugrik
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || $('ask').hidden) return;
+    const r = yes.getBoundingClientRect();
+    const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right), dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+    // a Nem gomb fölött ne ugráljon
+    const n = no.getBoundingClientRect();
+    const overNo = e.clientX >= n.left && e.clientX <= n.right && e.clientY >= n.top && e.clientY <= n.bottom;
+    if (!overNo && Math.hypot(dx, dy) < 45) jump(e.clientX, e.clientY);
+  });
+  // Telefon: abban a pillanatban ugrik el, amikor hozzáér
+  yes.addEventListener('pointerdown', e => { e.preventDefault(); jump(e.clientX, e.clientY); });
+  // Az Igen semmilyen módon nem fogadható el (billentyűzettel sem)
+  yes.addEventListener('click', e => { e.preventDefault(); const r = yes.getBoundingClientRect(); jump(r.left, r.top); });
+
+  no.addEventListener('click', () => {
+    $('ask').hidden = true; $('end').hidden = false;
+    document.title = 'Jó választás!';
+    $('end').querySelector('h1').focus();
+  });
+
+  addEventListener('resize', () => {
+    yes.classList.remove('loose');
+    yes.style.left = yes.style.top = yes.style.width = '';
+  });
+</script>
+</body>
+</html>
